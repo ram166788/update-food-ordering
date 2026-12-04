@@ -4,11 +4,12 @@
   "private": true,
   "description": "Online Food Ordering System (FoodHub) — Single Unified Full-Stack App",
   "engines": {
-    "node": ">=24.0.0"
+    "node": "24.x"
   },
   "scripts": {
-    "install:all": "npm install --prefix backend && npm install --prefix frontend",
-    "build": "npm install --prefix backend && npm install --prefix frontend && npm run build --prefix frontend",
+    "install:all": "npm install --prefix backend && npm install --prefix frontend --include=dev",
+    "postinstall": "npm install --prefix backend && npm install --prefix frontend --include=dev && npm run build --prefix frontend",
+    "build": "npm install --prefix backend && npm install --prefix frontend --include=dev && npm run build --prefix frontend",
     "start": "node backend/src/server.js",
     "start:backend": "npm start --prefix backend",
     "start:frontend": "npm run dev --prefix frontend",
